@@ -9,95 +9,92 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playwrite+FR+Moderne:wght@300;400&display=swap">
 <style>
-:root{--nuit:#1f0510;--vin:#7a1230;--or:#f4d58d;--rose:#ff8fab;--papier:#fff;--ink:#1b1b1f;--gris:#5a5560;--bleu:#1f3fbf;--rouge:#cf1430;--deco:"Limelight",Georgia,serif;--print:"STIX Two Text","Times New Roman",serif;--main:"Playwrite FR Moderne","Segoe Print","Bradley Hand","Comic Sans MS",cursive}
+:root{--nuit:#1f0510;--vin:#7a1230;--or:#f4d58d;--papier:#fff;--ink:#1b1b1f;--gris:#5a5560;--bord:#bdb6c6;--bleu:#1f3fbf;--rouge:#cf1430;--deco:"Limelight",Georgia,serif;--print:"STIX Two Text","Times New Roman",serif;--main:"Playwrite FR Moderne","Segoe Print","Bradley Hand","Comic Sans MS",cursive}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:70px;background:var(--nuit)}
+html{background:var(--nuit)}
 body{margin:0;color-scheme:light;color:var(--ink);font:17px/1.45 var(--print);overflow-x:clip}
-button{font:inherit;color:inherit;cursor:pointer}
+button{font:inherit;color:inherit}button{cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
 [hidden]{display:none!important}
 .rouge{color:var(--rouge);font-family:var(--main);font-size:14px;line-height:1.9;margin:0}
 .stylo{color:var(--bleu);font-family:var(--main);font-size:15px}
-.ciel{position:fixed;inset:0;z-index:-2;background:linear-gradient(#1c050d,#430b20 26%,#8d2140 46%,#e0667a 62%,#e0667a)}
-.soir .ciel{background:linear-gradient(#1c050d,#430b20 45%,#7d1a37)}
-#feux{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.copie{position:relative;width:min(640px,100% - 24px);margin:0 auto;padding:0 18px 26px 50px;background:
+.ciel{position:fixed;inset:0;z-index:-3;background:linear-gradient(#1c050d,#430b20 38%,#8d2140 70%,#e0667a 92%)}
+#feux{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+#toits{position:fixed;left:0;bottom:-1px;width:100%;height:min(34vh,300px);z-index:-1}
+main{padding:14px 0 40px;overflow-x:clip}
+.copie{position:relative;width:min(640px,100% - 24px);margin:0 auto;padding:0 18px 20px 50px;background:
 linear-gradient(90deg,transparent 38px,#ef8ea0 38px 39.5px,transparent 39.5px),
 repeating-linear-gradient(transparent 0 31px,#d3d4f0 31px 32px),
 repeating-linear-gradient(transparent 0 7px,#eeeff9 7px 8px),
 repeating-linear-gradient(90deg,transparent 0 31px,#e0e0f4 31px 32px),var(--papier);box-shadow:0 0 0 1px var(--or),0 0 0 5px var(--vin),0 0 0 6px var(--or),0 20px 44px rgba(0,0,0,.5)}
-@media(min-width:560px){.copie{padding:0 40px 36px 84px;background-position:32px 0,0 0,0 0,0 0,0 0}}
+@media(min-width:560px){.copie{padding:0 40px 28px 84px;background-position:32px 0,0 0,0 0,0 0,0 0}}
+.grand{min-height:56px;padding:6px 20px;border:0;border-radius:3px;background:var(--vin);color:var(--or);font-size:19px;font-weight:600;line-height:1.2;box-shadow:inset 0 0 0 3px var(--vin),inset 0 0 0 4px var(--or)}
+.grand:hover{background:#941a3e}
+.lien{min-height:44px;padding:0 14px;background:var(--papier);border:1.5px solid var(--bord);border-radius:3px;font-size:15px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="ciel"></div><canvas id="feux" aria-hidden="true"></canvas>
-
-<style>
-.barre{position:sticky;top:0;z-index:5;background:var(--nuit);color:var(--or);padding:7px max(16px,calc(50vw - 316px)) 10px}
-.barre div{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
-#chrono{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
-.meche{height:3px;margin-top:5px;border-radius:2px;background:#56202f}
-.meche i{position:relative;display:block;height:100%;width:100%;border-radius:2px;background:var(--or);transition:width 1s linear}
-.meche i::after{content:"";position:absolute;right:-9px;top:-8px;width:19px;height:19px;background:radial-gradient(circle,#fff 0 14%,#ffd76a 15% 26%,transparent 27%),conic-gradient(#ffd76a 0 5%,transparent 5% 12.5%,#fff3c9 12.5% 17%,transparent 17% 25%,#ffd76a 25% 30%,transparent 30% 37.5%,#fff3c9 37.5% 42%,transparent 42% 50%,#ffd76a 50% 55%,transparent 55% 62.5%,#fff3c9 62.5% 67%,transparent 67% 75%,#ffd76a 75% 80%,transparent 80% 87.5%,#fff3c9 87.5% 92%,transparent 92%);border-radius:50%;animation:etincelle .5s steps(3) infinite}
-@keyframes etincelle{50%{transform:rotate(22deg) scale(1.2)}to{transform:rotate(45deg) scale(.85)}}
-</style>
-<div class="barre" id="barre"><div><span id="surveille">Silence dans la salle.</span><span id="chrono" aria-label="Temps restant">7:00</span></div><p class="meche" style="margin-bottom:0" aria-hidden="true"><i id="meche"></i></p></div>
-
-<style>
-#affiche{position:relative;height:clamp(350px,52vh,460px);overflow:hidden;text-align:center;color:var(--or)}
-#affiche h1{margin:0;padding:22px 16px 0;font:400 clamp(42px,12.4vw,68px)/1.02 var(--deco);text-wrap:balance}
-#affiche svg{position:absolute;left:0;bottom:-1px;width:100%;height:78%}
-</style>
-<header id="affiche">
-<h1>Partiel du Nouvel An</h1>
-<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Deux silhouettes assises sur un banc, sur un toit, regardent les feux d'artifice">
+<svg id="toits" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Deux silhouettes assises sur un banc, sur un toit, regardent les feux d'artifice">
 <path fill="#8e2340" d="M0 300V196h40l14-16h52v-22h8v22h26v26h34v-40l26-20 26 20v24h40v-30h12v-18h9v18h33v36h36v-16h40v-34l30-24 30 24v28h36v22h30v-44h10v-14h8v14h40v38h34v-22l28-20 28 20v20h42v-32h50v300Z"/>
 <path fill="#4b0c20" d="M0 300V236h30v-26h10v-12h8v12h46v30h24v-20l34-26 34 26v26h30v18h54v14h230v-20h34v-34h12v-12h8v12h48v26h34v-16l32-24 32 24v22h36v-22h64v66Z"/>
 <g fill="#f4d58d"><path d="M56 222h9v12h-9zM74 222h9v12h-9zM146 214h11v14h-11zM40 248h9v12h-9zM100 252h9v12h-9zM172 246h9v12h-9zM556 236h9v12h-9zM574 236h9v12h-9zM592 256h9v12h-9zM656 214h11v14h-11zM700 240h9v12h-9zM748 238h9v12h-9zM766 238h9v12h-9z"/></g>
 <path fill="#1f0510" d="M0 300v-14h800v14Z"/>
-<g fill="#1f0510"><path d="M352 290c-3-42 2-62 24-68 22 4 27 30 25 68Z"/><circle cx="377" cy="207" r="15.500"/>
-<path d="M399 290c-2-40 0-57 22-65 24 5 31 27 29 65Z"/><circle cx="410" cy="210" r="15"/></g>
+<g fill="#1f0510"><path d="M352 290c-3-42 2-62 24-68 22 4 27 30 25 68Z"/><circle cx="377" cy="207" r="15.500"/><path d="M399 290c-2-40 0-57 22-65 24 5 31 27 29 65Z"/><circle cx="410" cy="210" r="15"/></g>
 <path fill="#f4d58d" d="m397 200 1-29 22 20c-7 1-16 4-23 9Z"/><circle cx="398" cy="170" r="4" fill="#ff8fab"/>
 <g fill="none" stroke="#ff9db0" stroke-width="1.800" stroke-linecap="round"><path d="M362 203c2-9 9-13 16-12M354 240c3-10 9-15 17-17M424 204c2 5 1 10-1 14M429 228c10 3 16 12 18 24"/></g>
 <g fill="#5e1429"><rect x="318" y="246" width="164" height="8" rx="2"/><rect x="318" y="259" width="164" height="8" rx="2"/><rect x="314" y="273" width="172" height="7" rx="2"/><path d="M326 244h7v44h-7zM467 244h7v44h-7z"/></g>
-<g stroke="#ff9db0" stroke-width="1.200" opacity=".7"><path d="M318 246h164M318 259h164"/></g>
 </svg>
-</header>
 
+<main>
 <style>
-main{background:var(--nuit);padding:12px 0 44px;overflow-x:clip}
-main.fin{background:none;padding-top:16px;min-height:100vh}
-.guir{display:block;position:relative;margin:0 -18px 0 -50px;width:calc(100% + 68px);height:auto}
+#cover h1{margin:0;padding:16px 16px 22px;text-align:center;font:400 clamp(42px,12.4vw,68px)/1.02 var(--deco);color:var(--or);text-wrap:balance}
+.guir{display:block;margin:0 -18px 0 -50px;width:calc(100% + 68px);height:auto}
 @media(min-width:560px){.guir{margin:0 -40px 0 -84px;width:calc(100% + 124px)}}
 .guir g{animation:luit 1.8s infinite alternate}.guir g+g{animation-delay:-.9s}
 @keyframes luit{from{opacity:1}to{opacity:.45}}
 .royale{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 11px;font:400 clamp(19px,5.6vw,26px)/1.15 var(--deco);color:var(--vin);text-align:center}
 .royale svg{flex:none}
 .entete{margin:0;border:1.5px solid var(--ink);background:var(--papier);padding:6px 12px 8px;font-size:14px;display:flex;flex-wrap:wrap;gap:0 22px}
-.entete span{white-space:nowrap}
-.infos{margin:14px 0 12px}
-.infos b{font-weight:600}
-.mot{display:inline-block;background:var(--or);padding:9px 15px 11px;transform:rotate(-1.6deg);margin:0 0 4px -4px;font-family:var(--main);font-size:14px;line-height:1.85;box-shadow:0 3px 7px rgba(60,20,0,.25)}
+.entete span{white-space:nowrap}.entete b{font-weight:400}
+.infos{margin:14px 0 12px}.infos b{font-weight:600}
+.mot{display:inline-block;background:var(--or);padding:9px 15px 11px;transform:rotate(-1.6deg);margin:0 0 16px -4px;font-family:var(--main);font-size:14px;line-height:1.85;box-shadow:0 3px 7px rgba(60,20,0,.25)}
+#cover .grand{display:block;width:100%}
 </style>
-<main id="salle">
-<article class="copie" id="sujet">
-<svg class="guir" viewBox="0 0 400 36" aria-hidden="true"><path d="M0 2Q100 38 200 2T400 2" fill="none" stroke="#1b1b1f" stroke-width="1.300" style="display:none"/><path d="M0 2Q100 38 200 2Q300 38 400 2" fill="none" stroke="#1b1b1f" stroke-width="1.300"/>
+<section id="cover">
+<h1>Partiel du Nouvel An</h1>
+<article class="copie">
+<svg class="guir" viewBox="0 0 400 36" aria-hidden="true"><path d="M0 2Q100 38 200 2Q300 38 400 2" fill="none" stroke="#1b1b1f" stroke-width="1.300"/>
 <g fill="#cf1430"><circle cx="20" cy="13" r="4.500"/><circle cx="100" cy="25" r="4.500"/><circle cx="180" cy="13" r="4.500"/><circle cx="260" cy="22" r="4.500"/><circle cx="340" cy="22" r="4.500"/></g>
 <g fill="#e8b23a"><circle cx="60" cy="22" r="4.500"/><circle cx="140" cy="22" r="4.500"/><circle cx="220" cy="13" r="4.500"/><circle cx="300" cy="25" r="4.500"/><circle cx="380" cy="13" r="4.500"/></g></svg>
 <p class="royale"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><path d="M4 22 2 8l8 6 7-11 7 11 8-6-2 14Z" fill="#e8b23a" stroke="#7a1230" stroke-width="1.600" stroke-linejoin="round"/><path d="M4 25.500h26" stroke="#7a1230" stroke-width="2.400" stroke-linecap="round"/><g fill="#cf1430"><circle cx="17" cy="17" r="2"/><circle cx="10" cy="18" r="1.400"/><circle cx="24" cy="18" r="1.400"/></g></svg>Examen type voie royale</p>
-<p class="entete"><span>Nom <b class="stylo" style="font-weight:400">K.</b></span><span>Prénom <b class="stylo" style="font-weight:400">Luka</b></span></p>
+<p class="entete"><span>Nom <b class="stylo">K.</b></span><span>Prénom <b class="stylo">Luka</b></span></p>
 <p class="infos"><b>Durée :</b> 7 minutes. <b>Coefficient :</b> 2027.<br><b>Documents autorisés :</b> tout, y compris le téléphone.</p>
 <p class="mot">J’ai partiels en ce moment.<br>Donc toi aussi.</p>
+<button class="grand" id="commencer">Commencer l’épreuve</button>
+</article>
+</section>
 
 <style>
-.q{position:relative;margin-top:24px}
-.q h2{margin:0 0 8px;font-size:20px;line-height:1.25;font-weight:600;background:var(--papier);box-shadow:0 0 0 3px var(--papier)}
-.q h2 small{font-size:14px;font-weight:400;color:var(--gris);white-space:nowrap}
-.q>i{position:absolute;left:-44px;top:-2px;width:32px;text-align:center;font:400 25px/1.2 var(--deco);color:var(--vin)}
-@media(min-width:560px){.q>i{left:-60px;width:38px;font-size:31px}}
-.choix{display:grid;gap:8px}
-.choix button{display:grid;grid-template-columns:24px minmax(0,1fr);gap:11px;align-items:center;min-height:46px;padding:8px 12px 8px 10px;text-align:left;background:var(--papier);border:1.5px solid #bdb6c6;border-radius:3px;line-height:1.3}
+.barre{width:min(640px,100% - 24px);margin:0 auto 20px;color:var(--or)}
+.barre div{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:16px}
+#chrono{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.meche{height:5px;margin:7px 8px 0 0;border-radius:3px;background:#6b2438}
+.meche i{position:relative;display:block;height:100%;width:0;border-radius:3px;background:var(--or);transition:width .5s ease-out}
+.meche i::after{content:"";position:absolute;right:-10px;top:-8px;width:21px;height:21px;background:radial-gradient(circle,#fff 0 16%,#ffd76a 17% 28%,transparent 29%),repeating-conic-gradient(#ffe9a8 0 5%,transparent 5% 12.5%);border-radius:50%;animation:etincelle .5s steps(3) infinite}
+@keyframes etincelle{50%{transform:rotate(22deg) scale(1.2)}to{transform:rotate(45deg) scale(.85)}}
+#feuille{display:flex;flex-direction:column;min-height:min(440px,62vh);padding-top:26px}
+#feuille.va{animation:vient .4s cubic-bezier(.2,.9,.3,1)}#feuille.re{animation:revient .4s cubic-bezier(.2,.9,.3,1)}
+@keyframes vient{from{transform:translateX(70px) rotate(2deg);opacity:0}}@keyframes revient{from{transform:translateX(-70px) rotate(-2deg);opacity:0}}
+#zone{flex:1}
+.q{position:relative}
+.q h2{margin:0 0 14px;font-size:clamp(22px,6vw,27px);line-height:1.2;font-weight:600;outline:0;background:var(--papier);box-shadow:0 0 0 3px var(--papier)}
+.q h2 small{font-size:15px;font-weight:400;color:var(--gris);white-space:nowrap}
+.q>i{position:absolute;left:-46px;top:-1px;width:36px;text-align:center;font:400 26px/1.2 var(--deco);color:var(--vin)}
+@media(min-width:560px){.q>i{left:-64px;width:46px;font-size:32px}}
+.choix{display:grid;gap:9px}
+.choix button{display:grid;grid-template-columns:24px minmax(0,1fr);gap:11px;align-items:center;min-height:50px;padding:9px 12px 9px 10px;text-align:left;background:var(--papier);border:1.5px solid var(--bord);border-radius:3px;line-height:1.3}
 .choix button:hover{border-color:var(--ink)}
 .choix button[aria-pressed=true]{border-color:var(--bleu);background:#f3f5ff}
 .choix button:disabled{cursor:default;color:var(--gris)}
@@ -109,48 +106,35 @@ main.fin{background:none;padding-top:16px;min-height:100vh}
 .rature path{vector-effect:non-scaling-stroke}
 @keyframes raye{from{clip-path:inset(-5px 100% -5px -5px)}to{clip-path:inset(-5px)}}
 .lib+.rouge{grid-column:2}
-@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.note{min-height:30px;padding-top:5px}
+.note{min-height:34px;padding:7px 0 4px}
 .note span{display:inline-block;background:var(--papier);padding:0 6px;transform:rotate(-1deg);animation:ecrit .3s ease-out}
 @keyframes ecrit{from{opacity:0;transform:rotate(-1deg) translateX(-8px)}}
-.jauge{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:12px;align-items:center;background:var(--papier);border:1.5px solid #bdb6c6;border-radius:3px;padding:6px 12px}
+.jauge{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:12px;align-items:center;background:var(--papier);border:1.5px solid var(--bord);border-radius:3px;padding:10px 12px}
 .jauge output{font-size:27px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .jauge input{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(var(--ink),var(--ink)) center/100% 3px no-repeat;touch-action:pan-y}
 .jauge input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--bleu);border:4px solid #fff;box-shadow:0 0 0 1.5px var(--bleu)}
 .jauge input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--bleu);border:4px solid #fff;box-shadow:0 0 0 1.5px var(--bleu)}
 .cadre{position:relative;width:min(100%,250px);aspect-ratio:1;background:#fff;border:1.5px solid var(--ink)}
 .cadre svg,.cadre canvas{position:absolute;inset:0;width:100%;height:100%}
-#dessin{touch-action:none;cursor:crosshair}
+.cadre canvas{touch-action:none}
 .atelier{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
-.lien{min-height:44px;padding:0 14px;background:var(--papier);border:1.5px solid #bdb6c6;border-radius:3px;font-size:15px}
-#rendre{display:block;width:100%;min-height:58px;margin-top:22px;border:0;border-radius:3px;background:var(--vin);color:var(--or);font-size:20px;font-weight:600;box-shadow:inset 0 0 0 3px var(--vin),inset 0 0 0 4px var(--or)}
-#rendre:hover{background:#941a3e}
+.nav{display:flex;gap:10px;margin-top:10px}
+.nav .grand{flex:1}.nav .lien{min-height:56px;font-size:16px}
 </style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="tete" viewBox="0 0 200 200"><g fill="none" stroke="#1b1b1f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-<path d="M22 200c4-19 26-24 52-27h52c26 3 48 8 52 27" fill="#cfd8ff"/>
-<path d="M78 160v16c8 13 36 13 44 0v-16" fill="#fff"/>
+<section id="epreuve" hidden>
+<div class="barre"><div><span id="ou" aria-live="polite">Question 1 sur 6</span><span id="chrono" aria-label="Temps restant">7:00</span></div><p class="meche" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="6" id="progres"><i id="meche"></i></p></div>
+<article class="copie" id="feuille"><div id="zone"></div><div class="nav"><button class="lien" id="prec">Retour</button><button class="grand" id="suiv">Question suivante</button></div></article>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="tete" viewBox="0 0 200 200"><g fill="none" stroke="#1b1b1f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<path d="M22 200c4-19 26-24 52-27h52c26 3 48 8 52 27" fill="#cfd8ff"/><path d="M78 160v16c8 13 36 13 44 0v-16" fill="#fff"/>
 <path d="M48 108c-13-5-16 5-13 15s10 13 17 10M152 108c13-5 16 5 13 15s-10 13-17 10" fill="#fff"/>
 <path d="M48 104c0-34 22-52 52-52s52 18 52 52c0 42-22 70-52 70s-52-28-52-70Z" fill="#fff"/>
-<path d="M62 64 106 6l32 60c-22-13-52-14-76-2Z" fill="#7a1230"/>
-<path d="m76 45 10-13 38 7 6 12c-18-7-37-9-54-6Z" fill="#f4d58d"/>
-<circle cx="106" cy="8" r="6.500" fill="#ff8fab"/>
-</g></symbol>
-</defs></svg>
-
-<section class="q" id="q1"><i>1</i><h2>Qui mérite une très belle année 2027 ? <small>5 points</small></h2><div class="choix" id="c1"></div><p class="rouge note" id="n1" aria-live="polite"></p></section>
-<section class="q" id="q2"><i>2</i><h2>Quelle résolution Luka va-t-il tenir en 2027 ? <small>5 points</small></h2><div class="choix" id="c2"></div><p class="rouge note" id="n2" aria-live="polite"></p></section>
-<section class="q" id="q3"><i>3</i><h2>À minuit, à qui Luka pense en premier ? <small>5 points</small></h2><div class="choix" id="c3"></div><p class="rouge note" id="n3" aria-live="polite"></p></section>
-<section class="q" id="q4"><i>4</i><h2>Quel est le meilleur moment de Luka et Adam ? <small>5 points</small></h2><div class="choix" id="c4"></div><p class="rouge note" id="n4" aria-live="polite"></p></section>
-<section class="q" id="q5"><i>5</i><h2><label for="annee">Estime la qualité de ton année 2027.</label> <small>20 points</small></h2>
-<div class="jauge"><input type="range" id="annee" min="0" max="20" step="1" value="8"><output id="val" for="annee">8/20</output></div><p class="rouge note" id="n5" aria-live="polite"></p></section>
-<section class="q" id="q6"><i>6</i><h2>Dessine ta tête à minuit pile. <small>beaucoup de points</small></h2>
-<div class="atelier"><div class="cadre"><svg aria-hidden="true"><use href="#tete"/></svg><canvas id="dessin" width="500" height="500" aria-label="Zone de dessin : complète le visage avec le doigt"></canvas></div><button class="lien" id="gomme">Gommer</button></div><p class="rouge note" id="n6" aria-live="polite"></p></section>
-<button id="rendre">Rendre ma copie</button>
-</article>
+<path d="M62 64 106 6l32 60c-22-13-52-14-76-2Z" fill="#7a1230"/><path d="m76 45 10-13 38 7 6 12c-18-7-37-9-54-6Z" fill="#f4d58d"/><circle cx="106" cy="8" r="6.500" fill="#ff8fab"/></g></symbol></defs></svg>
 
 <style>
-#corrige{padding-bottom:14px;animation:arrive .55s cubic-bezier(.2,.9,.3,1);outline:0}
+#resultat .copie{padding-bottom:14px;outline:0}
+#resultat.neuf .copie{animation:arrive .55s cubic-bezier(.2,.9,.3,1)}
 @keyframes arrive{from{transform:translateY(70px) rotate(3deg);opacity:0}}
 .ordre{margin:0 -18px 10px -50px;padding:8px 16px 9px;background:var(--vin);color:var(--or);font-size:16px;line-height:1.3;font-weight:600;text-align:center;text-wrap:balance}
 .haut{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:center}
@@ -159,24 +143,31 @@ main.fin{background:none;padding-top:16px;min-height:100vh}
 .nomc{margin:0;font-size:15px;font-weight:600}
 .noteG{position:relative;display:inline-block;color:var(--rouge);font:400 clamp(24px,7vw,40px)/1.4 var(--main);padding:9px 22px;transform:rotate(-3deg);white-space:nowrap}
 .noteG svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--rouge);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;animation:trace .9s .35s ease-out backwards}
-#reps{list-style:none;margin:9px 0 0;padding:2px 0;background:var(--papier);border-block:1.5px solid var(--ink)}
-#reps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:4px 0 5px;border-top:1px solid #e2dde8;font-size:13px;line-height:1.35;color:var(--gris)}
-#reps li:first-child{border-top:0}
-#reps b{font-size:16px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;align-self:center}
-#reps .stylo{font-size:14px;line-height:1.6}
-#reps em{font-style:italic;font-family:var(--print);font-size:13px;color:var(--gris)}
-#reps .star{background:#fdf0cd;box-shadow:-8px 0 0 #fdf0cd,8px 0 0 #fdf0cd}
-.app{position:relative;margin-top:9px}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.reps{list-style:none;margin:9px 0 0;padding:2px 0;background:var(--papier);border-block:1.5px solid var(--ink)}
+.reps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:4px 0 5px;border-top:1px solid #e2dde8;font-size:13px;line-height:1.35;color:var(--gris);overflow-wrap:anywhere}
+.reps li:first-child{border-top:0}
+.reps b{font-size:16px;font-weight:600;color:var(--ink);align-self:center}
+.reps .stylo{font-size:14px;line-height:1.6;white-space:pre-line}
+.reps em{font-size:13px}
+.reps .star{background:#fdf0cd;box-shadow:-8px 0 0 #fdf0cd,8px 0 0 #fdf0cd}
+.app{position:relative;margin-top:9px;min-height:92px}
 .app h2{margin:0;font-size:14px;font-weight:600}
-.app p{font-size:14px;line-height:1.75}
-.app .sig{font-size:22px;line-height:42px;padding-left:8px}
-.tampon{position:absolute;right:0;bottom:0;padding:5px 11px 6px;border:3px solid var(--bleu);border-radius:5px;outline:1.5px solid var(--bleu);outline-offset:-6px;color:var(--bleu);font:700 17px/1.05 var(--print);text-align:center;transform:rotate(-7deg);opacity:.86;animation:toc .3s 1.25s cubic-bezier(.3,0,.6,1) backwards}
+#pli{display:flex;align-items:center;gap:10px;min-height:64px;padding:0;border:0;background:none;text-align:left;font-size:15px;color:var(--gris)}
+#pli span{font-size:46px;line-height:1.2;animation:bat 1.3s ease-in-out infinite}
+@keyframes bat{50%{transform:scale(1.14) rotate(-5deg)}}
+#pli.ouvre span{animation:ouvre .45s ease-in forwards}
+@keyframes ouvre{40%{transform:scale(1.35) rotate(8deg)}to{transform:scale(2.2) translateY(-8px);opacity:0}}
+#lettre{animation:deplie .5s cubic-bezier(.2,.9,.3,1);transform-origin:50% 0}
+@keyframes deplie{from{transform:perspective(500px) rotateX(-70deg);opacity:0}}
+#lettre p{font-size:15px;line-height:1.85}
+#lettre .sig{font-size:22px;line-height:46px;padding-left:8px}
+.tampon{position:absolute;right:0;bottom:2px;padding:5px 11px 6px;border:3px solid var(--bleu);border-radius:5px;outline:1.5px solid var(--bleu);outline-offset:-6px;color:var(--bleu);font:700 17px/1.05 var(--print);text-align:center;transform:rotate(-7deg);opacity:.86;animation:toc .3s 1.25s cubic-bezier(.3,0,.6,1) backwards}
 @keyframes toc{from{transform:rotate(-7deg) scale(2.4);opacity:0}}
-.rendu{margin:4px 0 0;font-size:13px;color:var(--gris)}
-.rendu b{color:var(--ink);font-weight:600}
-.apres{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:22px 16px 0}
-.apres button{min-height:48px;padding:0 18px;border-radius:3px;border:1.5px solid var(--or);background:var(--nuit);color:var(--or);font-size:16px}
-#copier{background:var(--or);color:var(--nuit);font-weight:600}
+.rendu{margin:4px 0 0;font-size:13px;color:var(--gris)}.rendu b{color:var(--ink);font-weight:600}
+.apres{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:24px 16px 0}
+.apres button{min-height:50px;padding:0 18px;border-radius:3px;border:1.5px solid var(--or);background:var(--nuit);color:var(--or);font-size:16px}
+#envoyer{background:var(--or);color:var(--nuit);font-weight:600}
 @media(min-width:560px){.ordre{margin:0 -40px 16px -84px}.haut{grid-template-columns:118px minmax(0,1fr);gap:22px}}
 #pluie{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 </style>
@@ -187,14 +178,14 @@ main.fin{background:none;padding-top:16px;min-height:100vh}
 <div class="photo"><div class="cadre"><svg aria-hidden="true"><use href="#tete"/></svg><canvas id="photo" width="500" height="500"></canvas></div></div>
 <div><p class="nomc">Luka K.</p><div class="noteG">2027/20<svg viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 9C96-2 14 8 7 44c-6 32 62 41 108 38 48-3 84-18 79-44C189 12 120 3 62 14"/></svg></div></div>
 </div>
-<ol id="reps"></ol>
+<ol class="reps" id="r1"></ol>
 <div class="app"><h2>Appréciation du jury</h2>
-<p class="rouge" id="appreciation"></p>
-<p class="rouge sig">- Adam</p>
+<button id="pli" aria-label="Ouvrir l’appréciation"><span aria-hidden="true">💌</span>Appuie pour ouvrir</button>
+<div id="lettre" hidden><p class="rouge">Bonne Année Luka, t’as eu une bonne note sans même réviser, franchement intelligent et chargé en bas. Fais attention à toi ce soir stp et profite bien.</p><p class="rouge sig">- Adam</p></div>
 <div class="tampon">Admis<br>en 2027</div></div>
 <p class="rendu">Copie rendue à <b id="hrendu">00:00</b>, en <b id="duree">0 s</b> sur 7 minutes.</p>
 </article>
-<div class="apres"><button id="copier">Copier mes réponses en texte</button><button id="encore">Passer au rattrapage</button></div>
+<div class="apres"><button id="envoyer">Envoyer mes réponses à Adam</button><button id="encore">Passer au rattrapage</button></div>
 </section>
 </main>
 <canvas id="pluie" aria-hidden="true"></canvas>
@@ -203,135 +194,178 @@ main.fin{background:none;padding-top:16px;min-height:100vh}
 {
 const $=id=>document.getElementById(id);
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const DUREE=420;
-const QCM={
- 1:['Un parfait inconnu','Le voisin de table','Luka'],
- 2:['Se coucher tôt','Faire du sport','Rester Luka'],
- 3:['À ses potes','À la bouffe','À Adam'],
- 4:['Les 2h passées au banc pendant que t’étais arraché','Notre premier bisou','S’endormir dans les bras l’un de l’autre']};
-const ABANDON=['tenue jusqu’au 2 janvier','ça compte pas, tu le fais déjà'];
-let final,essais,trace,debut,reste,total,tour,fini;
+const DUREE=420, CLE='partiel2027-v4';
+
+// t : question, r : libellé sur la copie corrigée, c : choix, n : mot du jury
+const Q=[null,
+ {t:'Qui mérite une très belle année 2027 ?',r:'Mérite une belle année 2027',c:['Un parfait inconnu','Le voisin de table','Luka']},
+ {t:'Quelle résolution Luka va-t-il tenir en 2027 ?',r:'La résolution qu’il va tenir',c:['Se coucher tôt','Faire du sport','Rester Luka']},
+ {t:'À minuit, à qui Luka pense en premier ?',r:'À minuit, il pense en premier',c:['À ses potes','À la bouffe','À Adam']},
+ {t:'Quel est le meilleur moment de Luka et Adam ?',r:'Meilleur moment de Luka et Adam',star:1,c:['Les 2h passées au banc pendant que t’étais arraché','Notre premier bisou','S’endormir dans les bras l’un de l’autre'],n:Array(3).fill('Tout est juste. Le jury n’arrive pas à choisir non plus.')},
+ {t:'Estime la qualité de ton année 2027.',r:'Son année 2027',p:20,type:'jauge'},
+ {t:'Dessine ta tête à minuit pile.',r:'Sa tête à minuit',p:1987,dit:'beaucoup de points',type:'dessin'}
+];
+const N=Q.length-1, NUMS=Q.slice(1).map((_,i)=>i+1);
+let E, noeuds;
+const neuf=()=>({i:0,essais:{},choix:{},jauge:null,dessin:'',debut:0,reste:DUREE,tour:0,rendu:null});
+const sauve=()=>{ try{ localStorage.setItem(CLE,JSON.stringify(E)) }catch{} };
+const lis=()=>{ try{ const e=JSON.parse(localStorage.getItem(CLE)); return e&&e.essais&&e.choix?{...neuf(),...e}:null }catch{ return null } };
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
 const RATURE='<svg class="rature" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 20 5 14 19 38 5 32 20 57 4 51 20 76 5 70 19 97 7"/></svg>';
 const CROIX='<span class="case"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 7c7 5 13 11 20 19M27 5C19 11 12 18 5 27"/></svg></span>';
-const ecris=(n,t)=>{ const s=document.createElement('span'); s.textContent=t; $('n'+n).replaceChildren(...(t?[s]:[])) };
-const coche=b=>{ for(const x of b.parentNode.children) x.setAttribute('aria-pressed',x===b) };
+const ecris=(n,t)=>{ const s=document.createElement('span'); s.textContent=t; noeuds[n].querySelector('.note').replaceChildren(...(t?[s]:[])) };
+const boutons=n=>noeuds[n].querySelectorAll('.choix button');
+const coche=(n,i)=>boutons(n).forEach((x,k)=>x.setAttribute('aria-pressed',k===i));
 const barre=(b,mot)=>{ if(b.querySelector('.rature')) return; b.querySelector('.lib').insertAdjacentHTML('beforeend',RATURE); b.insertAdjacentHTML('beforeend',`<span class="rouge">${mot}</span>`) };
 
-const REGLES={
- 1(b,i){ coche(b); final[1]='Luka'; if(i<2){ barre(b,'Luka'); ecris(1,'Faute corrigée. C’était Luka.') } else ecris(1,'Juste. Pourtant c’était piégé.') },
- 2(b,i){ if(i<2){ barre(b,ABANDON[i]); b.disabled=true; ecris(2,i?'On sait déjà que tu fais du sport h24, tqt.':'Déjà abandonnée. Essaie encore.') } else { coche(b); final[2]=QCM[2][2]; ecris(2,'Juste. La seule qu’il sait tenir.') } },
- 3(b){ coche(b); final[3]=QCM[3][2]; ecris(3,''); setTimeout(()=>{ coche(b.parentNode.children[2]); ecris(3,'Le jury n’a rien trafiqué.') },calme?0:420) },
- 4(b,i){ coche(b); final[4]=QCM[4][i]; ecris(4,'Tout est juste. Le jury n’arrive pas à choisir non plus.') }
-};
-for(const n of [1,2,3,4]) $('c'+n).onclick=e=>{ const b=e.target.closest('button'); if(!b||b.disabled) return; const i=+b.dataset.i, t=QCM[n][i]; if(!essais[n].includes(t)) essais[n].push(t); REGLES[n](b,i) };
-
-function affiche(){
-  $('chrono').textContent= tour>1 ? '∞' : Math.floor(reste/60)+':'+String(reste%60).padStart(2,'0');
-  $('meche').style.width= tour>1 ? '100%' : reste/total*100+'%';
-}
-function depart(){
-  final={}; essais={1:[],2:[],3:[],4:[],5:[]}; debut=Date.now(); reste=total=DUREE; tour=0; fini=false;
-  for(const n of [1,2,3,4]) $('c'+n).innerHTML=QCM[n].map((t,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${CROIX}<span class="lib">${t}</span></button>`).join('');
-  $('annee').value=8; $('val').textContent='8/20';
-  for(const n of [1,2,3,4,5]) ecris(n,'');
-  gomme(); affiche(); $('surveille').textContent='Silence dans la salle.';
-}
-
-// Question 5 : le curseur remonte tout seul
-const an=$('annee'); let monte=0;
-an.oninput=()=>{ clearInterval(monte); $('val').textContent=an.value+'/20' };
-an.onchange=()=>{
-  const v=+an.value; final[5]='20/20'; essais[5].push(v);
-  if(v===20) return ecris(5,'Voilà. Enfin quelqu’un de lucide.');
-  ecris(5, v<10?'Refusé. Le jury te remonte ça.':'Trop modeste. Le jury arrondit.');
-  clearInterval(monte);
-  setTimeout(()=>{ clearInterval(monte); monte=setInterval(()=>{ an.value=+an.value+1; $('val').textContent=an.value+'/20'; if(+an.value>=20) clearInterval(monte) },calme?1:75) },650);
-};
-
-// Question 6 : dessin
-const toile=$('dessin'), d=toile.getContext('2d'); let der=null;
+// Dessin : une seule toile, gardée d'un écran à l'autre
+const toile=document.createElement('canvas'); toile.width=toile.height=500; toile.setAttribute('aria-label','Zone de dessin : complète le visage avec le doigt');
+const d=toile.getContext('2d'); let der=null;
 const pt=e=>{ const r=toile.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*500,(e.clientY-r.top)/r.height*500] };
 function trait(p){ d.strokeStyle='#1f3fbf'; d.lineWidth=9; d.lineCap=d.lineJoin='round'; d.beginPath(); d.moveTo(...(der||p)); d.lineTo(p[0]+.01,p[1]); d.stroke(); der=p }
-toile.onpointerdown=e=>{ e.preventDefault(); try{ toile.setPointerCapture(e.pointerId) }catch{} der=null; trait(pt(e)); trace=true };
+toile.onpointerdown=e=>{ e.preventDefault(); try{ toile.setPointerCapture(e.pointerId) }catch{} der=null; trait(pt(e)) };
 toile.onpointermove=e=>{ if(der) for(const x of (e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])) trait(pt(x)) };
-toile.onpointerup=toile.onpointercancel=()=>{ if(der) ecris(6,'Ressemblance troublante.'); der=null };
-function gomme(){ d.clearRect(0,0,500,500); trace=false; ecris(6,'') }
-$('gomme').onclick=gomme;
+toile.onpointerup=toile.onpointercancel=()=>{ if(der){ E.dessin=toile.toDataURL(); ecris(6,'Ressemblance troublante.'); sauve() } der=null };
+
+function applique(n,i){
+  const b=boutons(n)[i];
+  if(n===2&&i<2){ barre(b,i?'ça compte pas, tu le fais déjà':'tenue jusqu’au 2 janvier'); b.disabled=true; ecris(2,i?'On sait déjà que tu fais du sport h24, tqt.':'Déjà abandonnée. Essaie encore.'); return }
+  E.choix[n]=i; coche(n,i);
+  if(n===1){ if(i<2){ barre(b,'Luka'); ecris(1,'Faute corrigée. C’était Luka.') } else ecris(1,'Juste. Pourtant c’était piégé.') }
+  else if(n===2) ecris(2,'Juste. La seule qu’il sait tenir.');
+  else if(n===3){ E.choix[3]=2; ecris(3,''); setTimeout(()=>{ coche(3,2); ecris(3,'Le jury n’a rien trafiqué.') },calme?0:420) }
+  else ecris(n,Q[n].n[i]);
+}
+
+function fabrique(n){
+  const q=Q[n], s=document.createElement('section'); s.className='q';
+  const corps= q.type==='jauge' ? '<div class="jauge"><input type="range" id="annee" min="0" max="20" step="1" value="8" aria-label="Ton année 2027 sur 20"><output id="val">8/20</output></div>'
+    : q.type==='dessin' ? '<div class="atelier"><div class="cadre"><svg aria-hidden="true"><use href="#tete"/></svg></div><button class="lien" type="button">Gommer</button></div>'
+    : '<div class="choix">'+q.c.map((t,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${CROIX}<span class="lib">${t}</span></button>`).join('')+'</div>';
+  s.innerHTML=`<i>${n}</i><h2 tabindex="-1">${q.t.replace(/\S+-\S+/g,'<span style="white-space:nowrap">$&</span>')} <small>${q.dit||(q.p||5)+' points'}</small></h2>${corps}<p class="rouge note" aria-live="polite"></p>`;
+  if(q.c) s.querySelector('.choix').onclick=e=>{ const b=e.target.closest('button'); if(!b||b.disabled) return; const i=+b.dataset.i, a=E.essais[n]??=[]; if(!a.includes(i)) a.push(i); applique(n,i); sauve() };
+  if(q.type==='jauge'){
+    const an=s.querySelector('input'), val=s.querySelector('output'); let m=0;
+    an.oninput=()=>{ clearInterval(m); val.textContent=an.value+'/20' };
+    an.onchange=()=>{ const v=+an.value; E.jauge??=v; sauve();
+      if(v===20) return ecris(n,'Voilà. Enfin quelqu’un de lucide.');
+      ecris(n,v<10?'Refusé. Le jury te remonte ça.':'Trop modeste. Le jury arrondit.');
+      clearInterval(m); setTimeout(()=>{ clearInterval(m); m=setInterval(()=>{ an.value=+an.value+1; val.textContent=an.value+'/20'; if(+an.value>=20) clearInterval(m) },calme?1:75) },650) };
+    if(E.jauge!=null){ an.value=20; val.textContent='20/20' }
+  }
+  if(q.type==='dessin'){
+    s.querySelector('.cadre').append(toile);
+    s.querySelector('.lien').onclick=()=>{ d.clearRect(0,0,500,500); E.dessin=''; ecris(n,''); sauve() };
+  }
+  return s;
+}
+function prepare(){
+  noeuds=[null,...NUMS.map(fabrique)];
+  for(const n of NUMS){ const c=E.choix[n]; for(const i of (E.essais[n]||[])) if(i!==c) applique(n,i); if(c!=null) applique(n,c) }
+  d.clearRect(0,0,500,500);
+  if(E.dessin){ const im=new Image(); im.onload=()=>{ d.drawImage(im,0,0); photo() }; im.src=E.dessin }
+}
+const photo=()=>{ const p=$('photo').getContext('2d'); p.clearRect(0,0,500,500); p.drawImage(toile,0,0) };
+
+let retour=0;
+const situe=()=>$('ou').textContent='Question '+E.i+' sur '+N;
+const dit=t=>{ $('ou').textContent=t; clearTimeout(retour); retour=setTimeout(situe,4500) };
+const temps=()=>$('chrono').textContent= E.tour>1 ? '∞' : Math.floor(E.reste/60)+':'+String(E.reste%60).padStart(2,'0');
+
+function montre(sens){
+  $('cover').hidden=E.i>0; $('epreuve').hidden=!E.i||!!E.rendu; $('resultat').hidden=!E.rendu;
+  if(E.i&&!E.rendu){
+    const f=$('feuille'); f.classList.remove('va','re'); void f.offsetWidth; if(sens) f.classList.add(sens>0?'va':'re');
+    $('zone').replaceChildren(noeuds[E.i]);
+    $('prec').hidden=E.i===1; $('suiv').textContent= E.i===N?'Rendre ma copie':'Question suivante';
+    $('meche').style.width=E.i/N*100+'%'; $('progres').setAttribute('aria-valuenow',E.i);
+    clearTimeout(retour); situe(); temps();
+    if(sens) noeuds[E.i].querySelector('h2').focus({preventScroll:true});
+  }
+  scrollTo(0,0); sauve();
+}
+// Renvoie un mot du jury s'il manque la réponse, sinon rien
+function manque(n){
+  if(Q[n].type==='dessin') return '';
+  return (Q[n].type==='jauge'?E.jauge:E.choix[n])==null ? 'Tu as oublié celle-là.' : '';
+}
+$('commencer').onclick=()=>{ E.debut=Date.now(); E.i=1; montre(1) };
+$('prec').onclick=()=>{ E.i--; montre(-1) };
+$('suiv').onclick=()=>{
+  const m=manque(E.i); if(m) return ecris(E.i,m);
+  if(E.i<N){ E.i++; if(!calme) gerbe(hz(L*.2,L*.8),hz(H*.1,H*.75),130); return montre(1) }
+  const t=new Date(); E.rendu={h:String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'),s:Math.max(1,Math.round((t-E.debut)/1000))};
+  montre(); resultat(true);
+};
 
 setInterval(()=>{
-  if(fini||tour>1||document.hidden) return;
-  if(--reste<0){
-    tour++;
-    if(tour===1){ reste=total=30; $('surveille').textContent='Allez, 30 secondes de plus.' }
-    else $('surveille').textContent='Bon. Prends ton temps.';
-  }
-  affiche();
+  if(!E.i||E.rendu||E.tour>1||document.hidden) return;
+  if(--E.reste<0){ E.tour++; if(E.tour===1){ E.reste=30; dit('Allez, 30 secondes de plus.') } else dit('Bon. Prends ton temps.') }
+  temps(); if(E.reste%5===0) sauve();
 },1000);
 
 // Copie corrigée : toutes ses réponses, y compris les premières
-function bilan(){
-  const autres=(n,mot)=>{ const a=essais[n].filter(t=>t!==final[n]); return a.length ? mot+' : '+a.map(t=>/^(Les|Notre|S’)/.test(t)?t:t[0].toLowerCase()+t.slice(1)).join(', ') : '' };
-  const v=essais[5][0];
-  return [
-    ['Mérite une belle année 2027',final[1],autres(1,'avant'),5],
-    ['La résolution qu’il va tenir',final[2],autres(2,'avant'),5],
-    ['À minuit, il pense en premier',final[3],autres(3,'avant'),5],
-    ['Meilleur moment de Luka et Adam',final[4],autres(4,'a hésité avec'),5,1],
-    ['Son année 2027',v===20?'20/20 direct':v+'/20',v===20?'':'remonté à 20 par le jury',20],
-    ['Sa tête à minuit',trace?'voir photo':'absente, mais courageux','',1987]];
+const petit=t=>/^(Les|Notre|S’)/.test(t)?t:t[0].toLowerCase()+t.slice(1);
+function reponse(n){
+  const q=Q[n];
+  if(q.type==='jauge') return [E.jauge+'/20', E.jauge<20?'remonté à 20 par le jury':''];
+  if(q.type==='dessin') return [E.dessin?'voir photo':'absente, mais courageux',''];
+  const bon=n<4?2:E.choix[n], a=(E.essais[n]||[]).filter(i=>i!==bon).map(i=>petit(q.c[i]));
+  return [q.c[bon], a.length?(n<4?'avant : ':'a hésité avec : ')+a.join(', '):''];
 }
 let texte='';
-$('rendre').onclick=()=>{
-  const n=[1,2,3,4,5].find(n=>!final[n]);
-  if(n){ ecris(n,'Tu as oublié celle-là.'); $('q'+n).scrollIntoView({behavior:calme?'auto':'smooth',block:'start'}); return }
-  fini=true;
-  const t=new Date(), s=Math.max(1,Math.round((t-debut)/1000)), h=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
-  $('hrendu').textContent=h;
-  $('duree').textContent= s<60 ? s+' s' : Math.floor(s/60)+' min '+String(s%60).padStart(2,'0');
-  const p=$('photo').getContext('2d'); p.clearRect(0,0,500,500); p.drawImage(toile,0,0);
-  const r=bilan();
-  $('reps').innerHTML=r.map(([q,a,x,pts,star])=>`<li${star?' class="star"':''}><span>${q} : <span class="stylo">${a}</span>${x?` <em>(${x})</em>`:''}</span><b>${pts}</b></li>`).join('');
-  $('appreciation').textContent='Bonne année Luka ! Copie brillante, '+(trace?'le dessin a fait la différence.':'même sans dessin.')+' Fais attention à toi ce soir stp.';
-  texte='Partiel du Nouvel An, copie de Luka K., rendue à '+h+'\n'+r.map(([q,a,x],i)=>(i+1)+'. '+q+' : '+a+(x?' ('+x+')':'')).join('\n')+'\nNote : 2027/20';
-  for(const id of ['sujet','barre','affiche']) $(id).hidden=true;
-  $('salle').className='fin'; document.body.className='soir'; $('resultat').hidden=false; scrollTo(0,0); $('corrige').focus({preventScroll:true});
-  if(!calme) setTimeout(confettis,1300);
+function resultat(neuve){
+  const r=NUMS.map(n=>[Q[n],...reponse(n)]);
+  const ligne=([q,a,x])=>`<li${q.star?' class="star"':''}><span>${q.r} : <span class="stylo">${esc(a)}</span>${x?` <em>(${esc(x)})</em>`:''}</span><b>${q.p||5}</b></li>`;
+  $('r1').innerHTML=r.map(ligne).join('');
+  const s=E.rendu.s; $('hrendu').textContent=E.rendu.h;
+  $('duree').textContent= s<60?s+' s':s<3600?Math.floor(s/60)+' min '+String(s%60).padStart(2,'0'):Math.floor(s/3600)+' h '+String(Math.floor(s%3600/60)).padStart(2,'0');
+  texte='Partiel du Nouvel An, copie de Luka K., rendue à '+E.rendu.h+'\n\n'+r.map(([q,a,x],i)=>(i+1)+'. '+q.r+' : '+a+(x?' ('+x+')':'')).join('\n')+'\n\nNote : 2027/20';
+  photo(); $('pli').hidden=false; $('pli').className=''; $('lettre').hidden=true;
+  $('resultat').className=neuve?'neuf':'';
+  if(neuve){ $('corrige').focus({preventScroll:true}); if(!calme) setTimeout(confettis,1200) }
+}
+$('pli').onclick=()=>{ $('pli').className='ouvre'; setTimeout(()=>{ $('pli').hidden=true; $('lettre').hidden=false; if(!calme) confettis() },calme?0:420) };
+$('envoyer').onclick=async()=>{
+  const b=$('envoyer'), dis=t=>{ b.textContent=t; setTimeout(()=>b.textContent='Envoyer mes réponses à Adam',3000) };
+  if(navigator.share) try{ await navigator.share({text:texte}); return }catch(e){ if(e.name==='AbortError') return }
+  try{ await navigator.clipboard.writeText(texte); dis('Copié. Colle ça à Adam.') }catch{ dis('Ça bloque, fais plutôt des screens') }
 };
-$('copier').onclick=async()=>{ const b=$('copier'), m=b.textContent; try{ await navigator.clipboard.writeText(texte); b.textContent='Copié. Colle ça à Adam.' }catch{ b.textContent='Ça bloque, fais plutôt un screen' } setTimeout(()=>b.textContent='Copier mes réponses en texte',2600) };
-$('encore').onclick=()=>{ $('resultat').hidden=true; for(const id of ['sujet','barre','affiche']) $(id).hidden=false; $('salle').className=document.body.className=''; depart(); scrollTo(0,0) };
+$('encore').onclick=()=>{ E=neuf(); prepare(); montre() };
 
-// Feux d'artifice dans le ciel
+// Feux d'artifice
 const f=$('feux'), fx=f.getContext('2d'), TF=['#ffe3a0','#ff8fab','#fff','#ffc06a','#9fe3ff']; let L=0,H=0,g=[],prochain=0,av=0;
 const hz=(a,b)=>a+Math.random()*(b-a);
 function taille(){ const r=Math.min(devicePixelRatio||1,2); L=innerWidth; H=innerHeight; f.width=L*r; f.height=H*r; fx.setTransform(r,0,0,r,0,0); if(calme) fige() }
 function gerbe(x,y,v){ const t=TF[Math.random()*TF.length|0]; for(let i=0;i<48;i++){ const a=i/48*6.283, k=v*hz(.6,1); g.push({x,y,vx:Math.cos(a)*k,vy:Math.sin(a)*k,t:i%5?t:'#fff',vie:hz(1,1.8),age:0,r:hz(1,2)}) } }
-function fige(){ for(const [x,y,R,t] of [[.2,.33,60,'#ffe3a0'],[.78,.3,72,'#ff8fab'],[.52,.38,42,'#fff']]) for(let i=0;i<26;i++){ const a=i/26*6.283; fx.strokeStyle=t; fx.lineWidth=2; fx.beginPath(); fx.moveTo(L*x+Math.cos(a)*R*.4,H*y+Math.sin(a)*R*.4); fx.lineTo(L*x+Math.cos(a)*R,H*y+Math.sin(a)*R); fx.stroke() } }
+function fige(){ for(const [x,y,R,t] of [[.14,.2,50,'#ffe3a0'],[.86,.24,60,'#ff8fab'],[.8,.72,46,'#fff'],[.16,.68,54,'#ffc06a']]) for(let i=0;i<26;i++){ const a=i/26*6.283; fx.strokeStyle=t; fx.lineWidth=2; fx.beginPath(); fx.moveTo(L*x+Math.cos(a)*R*.4,H*y+Math.sin(a)*R*.4); fx.lineTo(L*x+Math.cos(a)*R,H*y+Math.sin(a)*R); fx.stroke() } }
 function anime(n){
   const dt=Math.min((n-av)/1000,.04); av=n;
-  const visible=fini||scrollY<H*.5;
-  if(visible&&n>prochain){ gerbe(hz(L*.1,L*.9),fini?hz(H*.08,H*.9):hz(H*.27,H*.42),hz(70,140)*Math.min(1.5,Math.max(1,L/600))); prochain=n+hz(420,950) }
-  if(visible||g.length){
+  if(n>prochain){ const q=E.i&&!E.rendu; gerbe(hz(L*.05,L*.95),Math.random()<.4?hz(H*.04,H*.22):hz(H*.6,H*.8),hz(70,140)*Math.min(1.5,Math.max(1,L/600))); prochain=n+(q?hz(1300,2600):hz(420,950)) }
+  if(g.length){
     fx.globalCompositeOperation='destination-out'; fx.globalAlpha=1; fx.fillStyle='rgba(0,0,0,.17)'; fx.fillRect(0,0,L,H); fx.globalCompositeOperation='source-over';
     g=g.filter(o=>(o.age+=dt)<o.vie);
     for(const o of g){ o.vy+=55*dt; const k=Math.exp(-dt*1.4); o.vx*=k; o.vy*=k; o.x+=o.vx*dt; o.y+=o.vy*dt; fx.globalAlpha=Math.min(1,(o.vie-o.age)*1.5); fx.fillStyle=o.t; fx.beginPath(); fx.arc(o.x,o.y,o.r,0,6.283); fx.fill() }
+    if(!g.length) fx.clearRect(0,0,L,H);
   }
   requestAnimationFrame(anime);
 }
-
 function confettis(){
   const k=$('pluie'), c=k.getContext('2d'), r=Math.min(devicePixelRatio||1,2), W=innerWidth, V=innerHeight;
   k.width=W*r; k.height=V*r; c.scale(r,r);
   const T=['#f4d58d','#cf1430','#ffffff','#ff8fab','#e8b23a'];
-  let p=Array.from({length:120},(_,i)=>({x:W/2+hz(-30,30),y:V*.4,vx:hz(-.75,.75)*W,vy:-Math.random()*V*.95-120,r:hz(3,6.5),t:T[i%5],p:hz(0,6)})), a=performance.now();
+  let p=Array.from({length:110},(_,i)=>({x:W/2+hz(-30,30),y:V*.4,vx:hz(-.75,.75)*W,vy:-Math.random()*V*.95-120,r:hz(3,6.5),t:T[i%5],p:hz(0,6)})), a=performance.now(); const moi=confettis.n=(confettis.n||0)+1;
   requestAnimationFrame(function b(n){
+    if(moi!==confettis.n) return;
     const dt=Math.min((n-a)/1000,.04); a=n; c.clearRect(0,0,W,V);
-    for(const o of p){ o.vy+=620*dt; o.vx*=1-1.1*dt; o.vy=Math.min(o.vy,260); o.x+=o.vx*dt; o.y+=o.vy*dt; o.p+=dt*7; c.fillStyle=o.t; c.beginPath(); c.ellipse(o.x,o.y,o.r,o.r*Math.abs(Math.cos(o.p))+.6,.4,0,6.283); c.fill() }
+    for(const o of p){ o.vy+=620*dt; o.vx*=1-1.1*dt; o.vy=Math.min(o.vy,300); o.x+=o.vx*dt; o.y+=o.vy*dt; o.p+=dt*7; c.fillStyle=o.t; c.beginPath(); c.ellipse(o.x,o.y,o.r,o.r*Math.abs(Math.cos(o.p))+.6,.4,0,6.283); c.fill() }
     p=p.filter(o=>o.y<V+10); if(p.length) requestAnimationFrame(b); else c.clearRect(0,0,W,V);
   });
 }
 addEventListener('resize',taille);
-depart(); taille(); if(!calme) requestAnimationFrame(anime);
+E=lis()||neuf(); prepare(); montre(); if(E.rendu) resultat();
+taille(); if(!calme) requestAnimationFrame(anime);
 }
 </script>
 </body>
