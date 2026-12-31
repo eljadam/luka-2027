@@ -211,7 +211,7 @@ textarea:focus{outline:2px solid var(--bleu)}
 {
 const $=id=>document.getElementById(id);
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const DUREE=420, CLE='partiel2027-v5';
+const DUREE=420, CLE='partiel2027-v6';
 
 // t : question, r : libellé sur la copie corrigée, c : choix, n : mot du jury, vrai : seule réponse acceptée, k : version courte pour la copie corrigée, libre : le choix qui ouvre le clavier
 const Q=[null,
@@ -220,13 +220,13 @@ const Q=[null,
  {t:'Quelle résolution Luka va-t-il tenir en 2027 ?',r:'La résolution qu’il va tenir',vrai:2,c:['Arrêter la puff','Être major de promo','Rester Luka'],k:['arrêter la puff','major de promo'],
   n:['Faux. Il l’a déjà fait parce qu’il tombe malade à cause de ça #fragile','Faux. Pas besoin de cette résolution, le jury sait que tu peux le faire.','Vrai. Et il a intérêt à tenir cette résolution.']},
  {t:'À minuit, à qui Luka pense en premier ?',r:'À minuit, il pense en premier',c:['À ses potes','À la bouffe','À Adam']},
- {t:'Quel est le meilleur moment de Luka et Adam ?',r:'Meilleur moment de Luka et Adam',star:1,libre:3,c:['Les 2h passées au banc pendant que t’étais arraché','Notre premier bisou','S’endormir dans les bras l’un de l’autre','Autre :'],n:[...Array(3).fill('Tout est juste. Le jury n’arrive pas à choisir non plus.'),'Le jury t’écoute.']},
+ {t:'Quel est le meilleur moment de Luka et Adam ?',r:'Meilleur moment de Luka et Adam',star:1,libre:3,c:['Les 2h passées au banc pendant que t’étais arraché','First kiss','S’endormir dans les bras l’un de l’autre','Autre :'],n:[...Array(3).fill('Tout est juste. Le jury n’arrive pas à choisir non plus.'),'Le jury t’écoute.']},
  {t:'Estime la qualité de ton année 2027.',r:'Son année 2027',p:20,type:'jauge'},
  {t:'Dessine ta tête à minuit pile.',r:'Sa tête à minuit',p:1987,dit:'beaucoup de points',type:'dessin'}
 ];
 const N=Q.length-1, NUMS=Q.slice(1).map((_,i)=>i+1);
 let E, noeuds;
-const neuf=()=>({i:0,essais:{},choix:{},txt:{},jauge:null,dessin:'',debut:0,reste:DUREE,tour:0,rendu:null});
+const neuf=()=>({i:0,essais:{},choix:{},txt:{},jauge:null,jaugeApres:[],dessin:'',debut:0,reste:DUREE,tour:0,rendu:null});
 const sauve=()=>{ try{ localStorage.setItem(CLE,JSON.stringify(E)) }catch{} };
 const lis=()=>{ try{ const e=JSON.parse(localStorage.getItem(CLE)); return e&&e.essais&&e.choix?{...neuf(),...e}:null }catch{ return null } };
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -264,11 +264,11 @@ function fabrique(n){
   s.innerHTML=`<i>${n}</i><h2 tabindex="-1">${q.t.replace(/\S+-\S+/g,'<span style="white-space:nowrap">$&</span>')} <small>${q.dit||(q.p||5)+' points'}</small></h2>${corps}<p class="rouge note" aria-live="polite"></p>`;
   const zt=s.querySelector('textarea');
   if(zt){ zt.value=E.txt[n]||''; zt.oninput=()=>{ E.txt[n]=zt.value; ecris(n,''); sauve() }; zt.onchange=()=>{ if(zt.value.trim()) ecris(n,'Noté, mot pour mot.') } }
-  if(q.c) s.querySelector('.choix').onclick=e=>{ const b=e.target.closest('button'); if(!b||b.disabled) return; const i=+b.dataset.i, a=E.essais[n]??=[]; if(!a.includes(i)) a.push(i); applique(n,i); if(zt&&i===q.libre) zt.focus(); sauve() };
+  if(q.c) s.querySelector('.choix').onclick=e=>{ const b=e.target.closest('button'); if(!b||b.disabled) return; const i=+b.dataset.i, a=E.essais[n]??=[]; if(a.at(-1)!==i) a.push(i); if(n===3&&i!==2) a.push(2); applique(n,i); if(zt&&i===q.libre) zt.focus(); sauve() };
   if(q.type==='jauge'){
     const an=s.querySelector('input'), val=s.querySelector('output'); let m=0;
     an.oninput=()=>{ clearInterval(m); val.textContent=an.value+'/20' };
-    an.onchange=()=>{ const v=+an.value; E.jauge??=v; sauve();
+    an.onchange=()=>{ const v=+an.value; if(E.jauge==null) E.jauge=v; else if(E.jaugeApres.at(-1)!==v) E.jaugeApres.push(v); sauve();
       if(v===20) return ecris(n,'Voilà. Enfin quelqu’un de lucide.');
       ecris(n,v<10?'Refusé. Le jury te remonte ça.':'Trop modeste. Le jury arrondit.');
       clearInterval(m); setTimeout(()=>{ clearInterval(m); m=setInterval(()=>{ an.value=+an.value+1; val.textContent=an.value+'/20'; if(+an.value>=20) clearInterval(m) },calme?1:75) },650) };
@@ -329,13 +329,16 @@ setInterval(()=>{
 },1000);
 
 // Copie corrigée : toutes ses réponses, y compris les premières
-const petit=t=>/^(Les|Notre|S’)/.test(t)?t:t[0].toLowerCase()+t.slice(1);
+const petit=t=>/^(Les|First|S’)/.test(t)?t:t[0].toLowerCase()+t.slice(1);
 function reponse(n){
   const q=Q[n];
-  if(q.type==='jauge') return [E.jauge+'/20', E.jauge<20?'remonté à 20 par le jury':''];
+  if(q.type==='jauge') return [E.jauge+'/20', [E.jauge<20&&'remonté à 20 par le jury',E.jaugeApres.length&&'après : '+E.jaugeApres.map(v=>v+'/20').join(', ')].filter(Boolean).join(', ')];
   if(q.type==='dessin') return [E.dessin?'voir photo':'absente, mais courageux',''];
-  const bon=n<4?2:E.choix[n], a=(E.essais[n]||[]).filter(i=>i!==bon&&i!==q.libre).map(i=>q.k?.[i]||petit(q.c[i]));
-  return [q.libre&&bon===q.libre?(E.txt[n]||'').trim():q.c[bon], a.length?(n<4?'avant : ':'a hésité avec : ')+a.join(', '):''];
+  // avant : cochées avant la bonne réponse ; après : essayées une fois la bonne réponse mise
+  const bon=n<4?2:E.choix[n], h=E.essais[n]||[], k=h.indexOf(bon);
+  const mots=l=>[...new Set(l)].filter(i=>i!==bon&&i!==q.libre).map(i=>q.k?.[i]||petit(q.c[i])).join(', ');
+  const avant=mots(n<4?h.slice(0,k):h), apres=n<4?mots(h.slice(k)):'';
+  return [q.libre&&bon===q.libre?(E.txt[n]||'').trim():q.c[bon], [avant&&(n<4?'avant : ':'a hésité avec : ')+avant, apres&&'après : '+apres].filter(Boolean).join(' ; ')];
 }
 let texte='';
 function resultat(neuve){
