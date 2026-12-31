@@ -20,8 +20,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--bleu);outline-o
 .stylo{color:var(--bleu);font-family:var(--main);font-size:15px}
 .ciel{position:fixed;inset:0;z-index:-3;background:linear-gradient(#1c050d,#430b20 38%,#8d2140 70%,#e0667a 92%)}
 #feux{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
-#toits{position:fixed;left:0;bottom:-1px;width:100%;height:min(34vh,300px);z-index:-1}
-main{padding:14px 0 40px;overflow-x:clip}
+#toits{position:fixed;left:0;bottom:-1px;width:100%;height:min(40vh,310px);z-index:-1}
+#mots text{font:400 15.500px var(--main);fill:#fff3d6;stroke:#2a0713;stroke-width:3.500px;stroke-linejoin:round;paint-order:stroke}
+.exam #mots{display:none}
+.scint{animation:luit .7s infinite alternate}.scint+.scint{animation-delay:-.7s}
+main{padding:10px 0 calc(min(40vh,310px) + 24px);overflow-x:clip}
+.exam main{padding-bottom:40px}
 .copie{position:relative;width:min(640px,100% - 24px);margin:0 auto;padding:0 18px 20px 50px;background:
 linear-gradient(90deg,transparent 38px,#ef8ea0 38px 39.5px,transparent 39.5px),
 repeating-linear-gradient(transparent 0 31px,#d3d4f0 31px 32px),
@@ -36,20 +40,30 @@ repeating-linear-gradient(90deg,transparent 0 31px,#e0e0f4 31px 32px),var(--papi
 </head>
 <body>
 <div class="ciel"></div><canvas id="feux" aria-hidden="true"></canvas>
-<svg id="toits" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Deux silhouettes assises sur un banc, sur un toit, regardent les feux d'artifice">
+<svg id="toits" viewBox="0 0 800 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Sur un banc face à la tour Eiffel, Luka, chapeau de fête de travers, dort sur l’épaule d’Adam, qui pose sa tête contre la sienne">
 <path fill="#8e2340" d="M0 300V196h40l14-16h52v-22h8v22h26v26h34v-40l26-20 26 20v24h40v-30h12v-18h9v18h33v36h36v-16h40v-34l30-24 30 24v28h36v22h30v-44h10v-14h8v14h40v38h34v-22l28-20 28 20v20h42v-32h50v300Z"/>
-<path fill="#4b0c20" d="M0 300V236h30v-26h10v-12h8v12h46v30h24v-20l34-26 34 26v26h30v18h54v14h230v-20h34v-34h12v-12h8v12h48v26h34v-16l32-24 32 24v22h36v-22h64v66Z"/>
-<g fill="#f4d58d"><path d="M56 222h9v12h-9zM74 222h9v12h-9zM146 214h11v14h-11zM40 248h9v12h-9zM100 252h9v12h-9zM172 246h9v12h-9zM556 236h9v12h-9zM574 236h9v12h-9zM592 256h9v12h-9zM656 214h11v14h-11zM700 240h9v12h-9zM748 238h9v12h-9zM766 238h9v12h-9z"/></g>
-<path fill="#1f0510" d="M0 300v-14h800v14Z"/>
-<g fill="#1f0510"><path d="M352 290c-3-42 2-62 24-68 22 4 27 30 25 68Z"/><circle cx="377" cy="207" r="15.500"/><path d="M399 290c-2-40 0-57 22-65 24 5 31 27 29 65Z"/><circle cx="410" cy="210" r="15"/></g>
-<path fill="#f4d58d" d="m397 200 1-29 22 20c-7 1-16 4-23 9Z"/><circle cx="398" cy="170" r="4" fill="#ff8fab"/>
-<g fill="none" stroke="#ff9db0" stroke-width="1.800" stroke-linecap="round"><path d="M362 203c2-9 9-13 16-12M354 240c3-10 9-15 17-17M424 204c2 5 1 10-1 14M429 228c10 3 16 12 18 24"/></g>
+<g transform="translate(30 14)" fill="#f2bf6c"><path fill-rule="evenodd" d="M476 238C488 215 494 200 499 174 504 148 507 120 508.500 84L509.300 54h1.400L511.500 84C513 120 516 148 521 174 526 200 532 215 544 238H530C529 222 520 213 510 213 500 213 491 222 490 238ZM503.500 201h13L510 181ZM506.500 170h7L510 140Z"/><path d="M488 202h44v5h-44zM496 171h28v5h-28zM505.500 82h9v4h-9z"/></g>
+<g class="scint" fill="#fff" transform="translate(-5 0)"><circle cx="545" cy="116" r="1.700"/><circle cx="541" cy="168" r="1.700"/><circle cx="551" cy="187" r="1.700"/><circle cx="529" cy="219" r="1.700"/><circle cx="566" cy="232" r="1.700"/></g>
+<g class="scint" fill="#fff" transform="translate(-5 0)"><circle cx="546" cy="142" r="1.700"/><circle cx="537" cy="187" r="1.700"/><circle cx="559" cy="218" r="1.700"/><circle cx="521" cy="236" r="1.700"/><circle cx="545" cy="68" r="1.900"/></g>
+<path fill="#6b1530" d="M470 300v-46q8-13 20-6 9-12 22-2 12-10 24 0 12-10 24 1 11-10 23 1 14-6 20 8v44Z"/>
+<path fill="#4b0c20" d="M0 300V236h30v-26h10v-12h8v12h46v30h24v-20l34-26 34 26v26h30v18h54v14h230v-10h34v-10h12v-6h8v6h48v-8h34v-16l32-24 32 24v22h36v-22h64v66Z"/>
+<g fill="#f4d58d"><path d="M56 222h9v12h-9zM74 222h9v12h-9zM146 214h11v14h-11zM40 248h9v12h-9zM100 252h9v12h-9zM172 246h9v12h-9zM560 266h8v11h-8zM577 266h8v11h-8zM601 266h8v11h-8zM656 214h11v14h-11zM700 240h9v12h-9zM748 238h9v12h-9zM766 238h9v12h-9z"/></g>
+<path fill="#1f0510" d="M0 320v-34h800v34Z"/>
+<path fill="#2b0b18" d="M346 292C345 262 346 245 358 237 365 233 371 230 375 221H387C390 230 395 233 400 238 407 247 407 268 406 292Z"/>
+<path fill="#521229" d="M401 292C399 268 403 251 411 245 420 239 429 238 436 241 449 246 458 264 461 292Z"/>
+<path fill="#7d3434" d="M375 213h13v11q-6 4-13 0Z"/><ellipse cx="423" cy="231" rx="3.500" ry="5" transform="rotate(-38 423 231)" fill="#7d3434"/><ellipse cx="368.500" cy="205" rx="3.500" ry="5" transform="rotate(10 368 205)" fill="#7d3434"/>
+<ellipse cx="410" cy="221" rx="15.500" ry="17.500" transform="rotate(-38 410 221)" fill="#1b0610"/>
+<ellipse cx="384" cy="202" rx="15.500" ry="17.500" transform="rotate(14 384 202)" fill="#12030a"/>
+<path fill="#f4d58d" d="M407 203Q419 207 427 219L441 183Z"/><path fill="#cf1430" d="m418 197 13 11 4-9-10-8Z"/><circle cx="441" cy="182" r="4.500" fill="#ff8fab"/>
+<g fill="none" stroke="#ff9db0" stroke-width="1.800" stroke-linecap="round"><path d="M369 200c0-8 5-14 12-15M351 250c1-6 5-10 11-13M425 227c0 4-2 7-5 9M441 244c8 5 13 14 16 26"/></g>
 <g fill="#5e1429"><rect x="318" y="246" width="164" height="8" rx="2"/><rect x="318" y="259" width="164" height="8" rx="2"/><rect x="314" y="273" width="172" height="7" rx="2"/><path d="M326 244h7v44h-7zM467 244h7v44h-7z"/></g>
+<g id="mots"><g fill="none" stroke="#ffe9b8" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="M306 166c8 17 24 27 50 30M348 189l9 7-10 5"/><path d="M470 164c2 25-9 45-31 55M441 209l-3 10 11 2"/></g>
+<g text-anchor="middle"><text x="286" y="121" data-m="174">Adam, son babysitter</text><text x="286" y="140" data-m="174">pour la nuit</text><text x="280" y="159" data-m="160">#IlaKifféEnVrai</text><text x="450" y="121" data-m="116">Luka</text><text x="450" y="140" data-m="116">complètement</text><text x="450" y="159" data-m="116">arraché</text></g></g>
 </svg>
 
 <main>
 <style>
-#cover h1{margin:0;padding:16px 16px 22px;text-align:center;font:400 clamp(42px,12.4vw,68px)/1.02 var(--deco);color:var(--or);text-wrap:balance}
+#cover h1{margin:0;padding:8px 16px 16px;text-align:center;font:400 clamp(42px,12.4vw,68px)/1.02 var(--deco);color:var(--or);text-wrap:balance}
 .guir{display:block;margin:0 -18px 0 -50px;width:calc(100% + 68px);height:auto}
 @media(min-width:560px){.guir{margin:0 -40px 0 -84px;width:calc(100% + 124px)}}
 .guir g{animation:luit 1.8s infinite alternate}.guir g+g{animation-delay:-.9s}
@@ -106,6 +120,9 @@ repeating-linear-gradient(90deg,transparent 0 31px,#e0e0f4 31px 32px),var(--papi
 .rature path{vector-effect:non-scaling-stroke}
 @keyframes raye{from{clip-path:inset(-5px 100% -5px -5px)}to{clip-path:inset(-5px)}}
 .lib+.rouge{grid-column:2}
+textarea{display:block;width:100%;margin-top:9px;padding:0 12px;border:1.5px solid var(--bleu);border-radius:3px;resize:none;color:var(--bleu);font:16px/32px var(--main);background:repeating-linear-gradient(transparent 0 31px,#cfd3f2 31px 32px) local,var(--papier)}
+textarea::placeholder{color:#767189;opacity:1}
+textarea:focus{outline:2px solid var(--bleu)}
 .note{min-height:34px;padding:7px 0 4px}
 .note span{display:inline-block;background:var(--papier);padding:0 6px;transform:rotate(-1deg);animation:ecrit .3s ease-out}
 @keyframes ecrit{from{opacity:0;transform:rotate(-1deg) translateX(-8px)}}
@@ -194,20 +211,22 @@ repeating-linear-gradient(90deg,transparent 0 31px,#e0e0f4 31px 32px),var(--papi
 {
 const $=id=>document.getElementById(id);
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const DUREE=420, CLE='partiel2027-v4';
+const DUREE=420, CLE='partiel2027-v5';
 
-// t : question, r : libellé sur la copie corrigée, c : choix, n : mot du jury
+// t : question, r : libellé sur la copie corrigée, c : choix, n : mot du jury, vrai : seule réponse acceptée, k : version courte pour la copie corrigée, libre : le choix qui ouvre le clavier
 const Q=[null,
- {t:'Qui mérite une très belle année 2027 ?',r:'Mérite une belle année 2027',c:['Un parfait inconnu','Le voisin de table','Luka']},
- {t:'Quelle résolution Luka va-t-il tenir en 2027 ?',r:'La résolution qu’il va tenir',c:['Se coucher tôt','Faire du sport','Rester Luka']},
+ {t:'Qui mérite une très belle année 2027 ?',r:'Mérite une belle année 2027',vrai:2,c:['Les « 24 » du bodycount d’Adam','Le mec qu’Adam va galocher pour le Nouvel An','Luka'],k:['les « 24 »','le mec du Nouvel An'],
+  n:['Tu persistes ? Il en a même pas 24, wsh.','Faux. Il t’a promis qu’il allait pas le faire.','C’est évident, non ?']},
+ {t:'Quelle résolution Luka va-t-il tenir en 2027 ?',r:'La résolution qu’il va tenir',vrai:2,c:['Arrêter la puff','Être major de promo','Rester Luka'],k:['arrêter la puff','major de promo'],
+  n:['Faux. Il l’a déjà fait parce qu’il tombe malade à cause de ça #fragile','Faux. Pas besoin de cette résolution, le jury sait que tu peux le faire.','Vrai. Et il a intérêt à tenir cette résolution.']},
  {t:'À minuit, à qui Luka pense en premier ?',r:'À minuit, il pense en premier',c:['À ses potes','À la bouffe','À Adam']},
- {t:'Quel est le meilleur moment de Luka et Adam ?',r:'Meilleur moment de Luka et Adam',star:1,c:['Les 2h passées au banc pendant que t’étais arraché','Notre premier bisou','S’endormir dans les bras l’un de l’autre'],n:Array(3).fill('Tout est juste. Le jury n’arrive pas à choisir non plus.')},
+ {t:'Quel est le meilleur moment de Luka et Adam ?',r:'Meilleur moment de Luka et Adam',star:1,libre:3,c:['Les 2h passées au banc pendant que t’étais arraché','Notre premier bisou','S’endormir dans les bras l’un de l’autre','Autre :'],n:[...Array(3).fill('Tout est juste. Le jury n’arrive pas à choisir non plus.'),'Le jury t’écoute.']},
  {t:'Estime la qualité de ton année 2027.',r:'Son année 2027',p:20,type:'jauge'},
  {t:'Dessine ta tête à minuit pile.',r:'Sa tête à minuit',p:1987,dit:'beaucoup de points',type:'dessin'}
 ];
 const N=Q.length-1, NUMS=Q.slice(1).map((_,i)=>i+1);
 let E, noeuds;
-const neuf=()=>({i:0,essais:{},choix:{},jauge:null,dessin:'',debut:0,reste:DUREE,tour:0,rendu:null});
+const neuf=()=>({i:0,essais:{},choix:{},txt:{},jauge:null,dessin:'',debut:0,reste:DUREE,tour:0,rendu:null});
 const sauve=()=>{ try{ localStorage.setItem(CLE,JSON.stringify(E)) }catch{} };
 const lis=()=>{ try{ const e=JSON.parse(localStorage.getItem(CLE)); return e&&e.essais&&e.choix?{...neuf(),...e}:null }catch{ return null } };
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -217,7 +236,7 @@ const CROIX='<span class="case"><svg viewBox="0 0 32 32" aria-hidden="true"><pat
 const ecris=(n,t)=>{ const s=document.createElement('span'); s.textContent=t; noeuds[n].querySelector('.note').replaceChildren(...(t?[s]:[])) };
 const boutons=n=>noeuds[n].querySelectorAll('.choix button');
 const coche=(n,i)=>boutons(n).forEach((x,k)=>x.setAttribute('aria-pressed',k===i));
-const barre=(b,mot)=>{ if(b.querySelector('.rature')) return; b.querySelector('.lib').insertAdjacentHTML('beforeend',RATURE); b.insertAdjacentHTML('beforeend',`<span class="rouge">${mot}</span>`) };
+const barre=b=>{ if(!b.querySelector('.rature')) b.querySelector('.lib').insertAdjacentHTML('beforeend',RATURE) };
 
 // Dessin : une seule toile, gardée d'un écran à l'autre
 const toile=document.createElement('canvas'); toile.width=toile.height=500; toile.setAttribute('aria-label','Zone de dessin : complète le visage avec le doigt');
@@ -229,22 +248,23 @@ toile.onpointermove=e=>{ if(der) for(const x of (e.getCoalescedEvents?.().length
 toile.onpointerup=toile.onpointercancel=()=>{ if(der){ E.dessin=toile.toDataURL(); ecris(6,'Ressemblance troublante.'); sauve() } der=null };
 
 function applique(n,i){
-  const b=boutons(n)[i];
-  if(n===2&&i<2){ barre(b,i?'ça compte pas, tu le fais déjà':'tenue jusqu’au 2 janvier'); b.disabled=true; ecris(2,i?'On sait déjà que tu fais du sport h24, tqt.':'Déjà abandonnée. Essaie encore.'); return }
+  const q=Q[n], b=boutons(n)[i];
+  if(q.vrai!=null&&i!==q.vrai){ barre(b); b.disabled=true; ecris(n,q.n[i]); return }
   E.choix[n]=i; coche(n,i);
-  if(n===1){ if(i<2){ barre(b,'Luka'); ecris(1,'Faute corrigée. C’était Luka.') } else ecris(1,'Juste. Pourtant c’était piégé.') }
-  else if(n===2) ecris(2,'Juste. La seule qu’il sait tenir.');
-  else if(n===3){ E.choix[3]=2; ecris(3,''); setTimeout(()=>{ coche(3,2); ecris(3,'Le jury n’a rien trafiqué.') },calme?0:420) }
-  else ecris(n,Q[n].n[i]);
+  if(n===3){ E.choix[3]=2; ecris(3,''); setTimeout(()=>{ coche(3,2); ecris(3,'Le jury n’a rien trafiqué.') },calme?0:420) }
+  else ecris(n,q.n[i]);
+  if(q.libre) noeuds[n].querySelector('textarea').hidden= i!==q.libre;
 }
 
 function fabrique(n){
   const q=Q[n], s=document.createElement('section'); s.className='q';
   const corps= q.type==='jauge' ? '<div class="jauge"><input type="range" id="annee" min="0" max="20" step="1" value="8" aria-label="Ton année 2027 sur 20"><output id="val">8/20</output></div>'
     : q.type==='dessin' ? '<div class="atelier"><div class="cadre"><svg aria-hidden="true"><use href="#tete"/></svg></div><button class="lien" type="button">Gommer</button></div>'
-    : '<div class="choix">'+q.c.map((t,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${CROIX}<span class="lib">${t}</span></button>`).join('')+'</div>';
+    : '<div class="choix">'+q.c.map((t,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${CROIX}<span class="lib">${t}</span></button>`).join('')+'</div>'+(q.libre?`<textarea id="t${n}" rows="2" maxlength="300" aria-label="Autre moment" placeholder="Écris-le ici…" hidden></textarea>`:'');
   s.innerHTML=`<i>${n}</i><h2 tabindex="-1">${q.t.replace(/\S+-\S+/g,'<span style="white-space:nowrap">$&</span>')} <small>${q.dit||(q.p||5)+' points'}</small></h2>${corps}<p class="rouge note" aria-live="polite"></p>`;
-  if(q.c) s.querySelector('.choix').onclick=e=>{ const b=e.target.closest('button'); if(!b||b.disabled) return; const i=+b.dataset.i, a=E.essais[n]??=[]; if(!a.includes(i)) a.push(i); applique(n,i); sauve() };
+  const zt=s.querySelector('textarea');
+  if(zt){ zt.value=E.txt[n]||''; zt.oninput=()=>{ E.txt[n]=zt.value; ecris(n,''); sauve() }; zt.onchange=()=>{ if(zt.value.trim()) ecris(n,'Noté, mot pour mot.') } }
+  if(q.c) s.querySelector('.choix').onclick=e=>{ const b=e.target.closest('button'); if(!b||b.disabled) return; const i=+b.dataset.i, a=E.essais[n]??=[]; if(!a.includes(i)) a.push(i); applique(n,i); if(zt&&i===q.libre) zt.focus(); sauve() };
   if(q.type==='jauge'){
     const an=s.querySelector('input'), val=s.querySelector('output'); let m=0;
     an.oninput=()=>{ clearInterval(m); val.textContent=an.value+'/20' };
@@ -283,12 +303,15 @@ function montre(sens){
     clearTimeout(retour); situe(); temps();
     if(sens) noeuds[E.i].querySelector('h2').focus({preventScroll:true});
   }
+  document.body.classList.toggle('exam',!!E.i&&!E.rendu);
   scrollTo(0,0); sauve();
 }
 // Renvoie un mot du jury s'il manque la réponse, sinon rien
 function manque(n){
   if(Q[n].type==='dessin') return '';
-  return (Q[n].type==='jauge'?E.jauge:E.choix[n])==null ? 'Tu as oublié celle-là.' : '';
+  const q=Q[n];
+  if((q.type==='jauge'?E.jauge:E.choix[n])==null) return E.essais[n]?.length ? 'Toujours pas. Essaie encore.' : 'Tu as oublié celle-là.';
+  return q.libre&&E.choix[n]===q.libre&&!(E.txt[n]||'').trim() ? 'Écris quelque chose, ou coche une autre réponse.' : '';
 }
 $('commencer').onclick=()=>{ E.debut=Date.now(); E.i=1; montre(1) };
 $('prec').onclick=()=>{ E.i--; montre(-1) };
@@ -311,8 +334,8 @@ function reponse(n){
   const q=Q[n];
   if(q.type==='jauge') return [E.jauge+'/20', E.jauge<20?'remonté à 20 par le jury':''];
   if(q.type==='dessin') return [E.dessin?'voir photo':'absente, mais courageux',''];
-  const bon=n<4?2:E.choix[n], a=(E.essais[n]||[]).filter(i=>i!==bon).map(i=>petit(q.c[i]));
-  return [q.c[bon], a.length?(n<4?'avant : ':'a hésité avec : ')+a.join(', '):''];
+  const bon=n<4?2:E.choix[n], a=(E.essais[n]||[]).filter(i=>i!==bon&&i!==q.libre).map(i=>q.k?.[i]||petit(q.c[i]));
+  return [q.libre&&bon===q.libre?(E.txt[n]||'').trim():q.c[bon], a.length?(n<4?'avant : ':'a hésité avec : ')+a.join(', '):''];
 }
 let texte='';
 function resultat(neuve){
@@ -364,6 +387,8 @@ function confettis(){
   });
 }
 addEventListener('resize',taille);
+// Si l'écriture manuscrite est trop large, on resserre les légendes
+document.fonts?.ready.then(()=>document.querySelectorAll('#mots text').forEach(t=>{ if(t.getComputedTextLength()>+t.dataset.m){ t.setAttribute('textLength',t.dataset.m); t.setAttribute('lengthAdjust','spacingAndGlyphs') } }));
 E=lis()||neuf(); prepare(); montre(); if(E.rendu) resultat();
 taille(); if(!calme) requestAnimationFrame(anime);
 }
